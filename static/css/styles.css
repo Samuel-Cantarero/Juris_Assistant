@@ -1,0 +1,11 @@
+/* Global styles for Juris Assistant */
+body { font-family: system-ui, Arial, sans-serif; margin:0; background:#fafafa; color:#222; }
+.site-header, .site-footer { background:#0f172a; color:#fff; padding:16px; }
+.container { max-width: 980px; margin: 24px auto; padding: 0 16px; }
+.card { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:16px; margin-bottom:16px; }
+.btn-primary { background:#2563eb; color:#fff; padding:8px 12px; border:none; border-radius:8px; cursor:pointer; }
+.btn-secondary { background:#334155; color:#fff; padding:8px 12px; border-radius:8px; text-decoration:none; }
+.table-wrap { overflow:auto; }
+table { width:100%; border-collapse:collapse; }
+th, td { border-bottom:1px solid #e5e7eb; padding:8px; text-align:left; vertical-align:top; }
+.error { color:#b91c1c; }

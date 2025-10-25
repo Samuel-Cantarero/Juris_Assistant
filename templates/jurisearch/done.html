@@ -1,0 +1,13 @@
+<!-- Base template for Juris Assistant UI (Spanish) -->
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Descarga</h2>
+  {% if error %}
+    <p class="error">{{ error }}</p>
+  {% else %}
+    <p>Tu archivo fue descargado.</p>
+  {% endif %}
+  <p><a href="{% url 'index' %}" class="btn-secondary">Volver</a></p>
+</section>
+{% endblock %}

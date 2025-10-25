@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Consulta de sentencias</h2>
+
+
+  <p style="margin-bottom: 1rem; color: #555;">
+    Introduce uno o varios <strong>términos jurídicos</strong> o conceptos relacionados 
+    (por ejemplo: <em>pensión de alimentos</em>, <em>custodia compartida</em>, 
+    <em>responsabilidad civil</em>, etc.). 
+    El sistema buscará las sentencias públicas del CENDOJ que contengan esos términos.
+  </p>
+  
+  <form method="post" action="{% url 'buscar_sentencias' %}">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="palabras_clave" class="form-label"><strong>Palabras clave:</strong></label>
+      <input type="text" 
+             class="form-control" 
+             id="palabras_clave" 
+             name="palabras_clave" 
+             style="width: 60%; max-width: 600px; font-size: 1.1rem; padding: 0.5rem;" 
+             placeholder="Ejemplo: pensión de alimentos, custodia, responsabilidad civil"
+             value="{{ palabras_clave }}">
+    </div>
+
+    <button type="submit" 
+            class="btn btn-primary" 
+            style="font-size: 1.1rem; padding: 0.6rem 1.5rem;">
+    Buscar
+    </button>
+  </form>
+</section>
+
+{% if csv_ready %}
+<section class="card">
+  <h3>Resultados de búsqueda</h3>
+  <p>Vista previa (máx. 5 filas):</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Tribunal</th>
+          <th>Ciudad</th>
+          <th>Artículo</th>
+          <th>Fallo</th>
+          <th>Cita TS</th>
+          <th>Enlace</th>
+          <th>Resumen</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for r in rows %}
+        <tr>
+          <td>{{ r.Fecha }}</td>
+          <td>{{ r.Tribunal }}</td>
+          <td>{{ r.Ciudad }}</td>
+          <td>{{ r.Articulo }}</td>
+          <td>{{ r.Fallo }}</td>
+          <td>{{ r.Cita_TS }}</td>
+          <td><a href="{{ r.Enlace }}" target="_blank">Abrir</a></td>
+          <td>{{ r.Resumen }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div style="display: flex; gap: 10px; margin-top: 1rem;">
+    <a class="btn-secondary" href="{% url 'download_csv' %}">Descargar CSV</a>
+    <a class="btn-secondary" href="{% url 'download_pdf' %}">Descargar PDF</a>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+

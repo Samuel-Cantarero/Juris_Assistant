@@ -1,0 +1,42 @@
+<!-- Base template for Juris Assistant UI (Spanish) -->
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Juris Assistant</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Juris Assistant</h1>
+    <p class="subtitle">Asistente para profesionales del sector jurídico</p>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+<footer class="site-footer">
+  <div>TFM – Evolve – Octubre 2025</div>
+  <div class="autor">Autor: Antonio Samuel Cantarero Malagón</div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: #0b1220;
+    color: #ffffff;
+    font-size: 0.9rem;
+    padding: 10px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 2px solid #18233a;
+    margin-top: 2rem;
+  }
+
+  .site-footer .autor {
+    color: #cccccc; /* gris suave */
+    font-size: 0.85rem;
+  }
+</style>
+</body>
+</html>
